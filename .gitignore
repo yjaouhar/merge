@@ -1,0 +1,9 @@
+# compiled binaries
+/merge
+/src/loader
+/bin1
+/bin2
+/bin3
+/tests/bin1/program_1
+/tests/bin2/bin2
+/tests/bin3
