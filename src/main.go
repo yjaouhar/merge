@@ -15,8 +15,6 @@ const usage = "Usage: ./merge source-binary1 source-binary2 -o output-binary"
 // The output file is built as:
 //
 //	[ loader ][ program 1 ][ program 2 ][ trailer ]
-//
-// Keep this layout in sync with stub/loader.go.
 const (
 	trailerMagic = "MERGEPAY"
 	trailerSize  = 8 + 8*4
@@ -36,10 +34,12 @@ func main() {
 
 	first, second, output := os.Args[1], os.Args[2], os.Args[4]
 
-	if err := elfEntry(first); err != nil {
+	err := elfEntry(first)
+	if err != nil {
 		fail("cannot use %q: %v", first, err)
 	}
-	if err := elfEntry(second); err != nil {
+	err = elfEntry(second)
+	if err != nil {
 		fail("cannot use %q: %v", second, err)
 	}
 
@@ -51,8 +51,7 @@ func main() {
 	fmt.Printf("%s and %s merged into %s successfully!\n", first, second, output)
 }
 
-// elfEntry checks that path starts with a valid 64-bit little-endian x86-64
-// ELF header. The input files are never modified.
+// checks that path starts with a valid 64-bit little-endian x86-64 ELF header. The input files are never modified.
 func elfEntry(path string) error {
 	f, err := os.Open(path)
 	if err != nil {
@@ -144,7 +143,7 @@ func buildMerged(output, first, second string) error {
 	return nil
 }
 
-// findLoader looks for the loader binary next to merge or in src/.
+// looks for the loader binary.
 func findLoader() (string, error) {
 	self, err := os.Executable()
 	if err != nil {
